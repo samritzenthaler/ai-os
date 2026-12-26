@@ -1,0 +1,18 @@
+#!/bin/sh
+# Print the AI OS live boot marker to the kernel log, serial console and tty1.
+# test-qemu.sh asserts on the AIOS_LIVE_READY marker in the serial log.
+MARKER="AIOS_LIVE_READY"
+LINE1="$MARKER: AI OS live environment ready"
+LINE2="AI OS — Autonomous OS Constructor"
+LINE3="What operating system do you want to build?"
+if [ -w /dev/kmsg ]; then
+    printf '%s %s\n' "$LINE1" "$LINE2" > /dev/kmsg 2>/dev/null || true
+fi
+for tty in /dev/ttyS0 /dev/tty1; do
+    if [ -w "$tty" ]; then
+        { printf '\n%s\n%s\n%s\n' "$LINE1" "$LINE2" "$LINE3"; } > "$tty" 2>/dev/null || true
+    fi
+done
+mkdir -p /run 2>/dev/null || true
+printf '%s\n' "$LINE1" > /run/aios-live.ready 2>/dev/null || true
+exit 0

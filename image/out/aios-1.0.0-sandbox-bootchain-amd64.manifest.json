@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "product": "AI OS",
+  "version": "1.0.0-sandbox-bootchain",
+  "build_time": 1798270728.3884513,
+  "build_time_iso": "2026-12-26T07:38:48Z",
+  "artifacts": [
+    {
+      "kind": "iso",
+      "path": "image/out/aios-1.0.0-sandbox-bootchain-amd64.iso",
+      "name": "aios-1.0.0-sandbox-bootchain-amd64.iso",
+      "size_bytes": 58556416,
+      "size_mb": 55.84,
+      "sha256": "67d73c1945a881b27fc05ee28a4e513c7cabc7ae4fbd4d2c1fca7bc16987a579"
+    }
+  ],
+  "model": {
+    "model_id": "none",
+    "filename": "no-model-bundled",
+    "size_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bundled": false,
+    "note": "Sandbox boot-chain image only: no AI model and no live rootfs are included."
+  },
+  "secure_boot": {
+    "mode": "signed",
+    "verified_in_this_build": true
+  },
+  "boot": {
+    "bios": "grub2 eltorito",
+    "uefi": "grub2 efiboot (FAT image)",
+    "cmdline": "boot=casper iso-scan/filename=/live/aios.squashfs"
+  },
+  "runtime": {
+    "aios": "1.0.0-sandbox-bootchain",
+    "python": "system python3",
+    "llama_cpp": "",
+    "state_dir": "/var/lib/aios (mounted from AIOSDATA when present)"
+  },
+  "build_host": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "hostname": "t38f38c0lc",
+    "python": "3.12.3",
+    "git_revision": "dc7ff223536d"
+  },
+  "total_size_bytes": 58556416,
+  "packages": [],
+  "extra": {
+    "artifact_kind": "sandbox-bootchain-verification",
+    "contents": "Ubuntu 6.8.0-31 signed kernel + BusyBox initramfs that prints AIOS_LIVE_READY and the AI OS banner; signed shim + GRUB from Ubuntu packages.",
+    "not_included": [
+      "casper live rootfs",
+      "aios runtime",
+      "llama.cpp",
+      "AI model",
+      "squashfs"
+    ],
+    "qemu_boots": {
+      "bios": {
+        "status": "PASS",
+        "seconds": 8,
+        "firmware": "SeaBIOS",
+        "evidence": "docs/evidence/qemu/bios.log"
+      },
+      "uefi": {
+        "status": "PASS",
+        "seconds": 9,
+        "firmware": "OVMF_CODE_4M.fd / OVMF_VARS_4M.fd",
+        "evidence": "docs/evidence/qemu/uefi.log"
+      },
+      "uefi-secureboot": {
+        "status": "PASS",
+        "seconds": 9,
+        "firmware": "OVMF_CODE_4M.ms.fd / OVMF_VARS_4M.ms.fd",
+        "evidence": "docs/evidence/qemu/uefi-secureboot.log"
+      }
+    },
+    "marker": "AIOS_LIVE_READY",
+    "acceleration": "kvm"
+  }
+}

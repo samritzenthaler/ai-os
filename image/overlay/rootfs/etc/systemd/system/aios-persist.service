@@ -1,0 +1,15 @@
+[Unit]
+Description=AI OS persistent state (AIOSDATA partition)
+DefaultDependencies=no
+After=local-fs.target systemd-remount-fs.service
+Before=aios-chat.service sysinit.target
+ConditionPathExists=/etc/aios-live
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/aios-persist
+TimeoutStartSec=20
+
+[Install]
+WantedBy=multi-user.target

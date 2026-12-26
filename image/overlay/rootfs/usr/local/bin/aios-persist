@@ -1,0 +1,28 @@
+#!/bin/sh
+# Mount an optional persistent partition labelled AIOSDATA at /var/lib/aios.
+# The live root is a read-only squashfs with a tmpfs overlay (casper), so
+# /var/lib/aios is always writable. When AIOSDATA exists, conversation
+# history, installation state and logs survive reboots.
+set -u
+STATE="${AIOS_STATE_DIR:-/var/lib/aios}"
+mkdir -p "$STATE" 2>/dev/null || true
+DEV="$(blkid -L AIOSDATA 2>/dev/null || true)"
+if [ -n "${DEV:-}" ]; then
+    if mountpoint -q "$STATE" 2>/dev/null; then
+        echo "AIOS_PERSISTENCE: $STATE already mounted"
+    elif mount -o rw,noatime "$DEV" "$STATE" 2>/dev/null; then
+        echo "AIOS_PERSISTENCE: mounted $DEV (AIOSDATA) on $STATE"
+    else
+        echo "AIOS_PERSISTENCE: found $DEV but could not mount it; using RAM overlay"
+    fi
+else
+    echo "AIOS_PERSISTENCE: no AIOSDATA partition found; using RAM overlay (state is not kept)"
+fi
+mkdir -p "$STATE/logs" 2>/dev/null || true
+# Record persistence status for the agent and for diagnostics.
+if mountpoint -q "$STATE" 2>/dev/null; then
+    printf 'persistent\n' > /run/aios-persist.state 2>/dev/null || true
+else
+    printf 'ram\n' > /run/aios-persist.state 2>/dev/null || true
+fi
+exit 0

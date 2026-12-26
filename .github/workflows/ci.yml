@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Syntax checks
+        run: |
+          python3 -m compileall -q aios image tests
+          bash -n image/build.sh image/test-qemu.sh image/lib/common.sh
+          bash -n image/secureboot/generate-keys.sh image/secureboot/sign-efi.sh
+          bash -n scripts/build-installer.sh scripts/run-tests.sh scripts/benchmark-inference.sh
+      - name: Unit and integration tests (stdlib only, no model download)
+        run: python3 -m unittest discover -s tests -v

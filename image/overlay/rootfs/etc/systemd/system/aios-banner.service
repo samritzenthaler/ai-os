@@ -1,0 +1,14 @@
+[Unit]
+Description=AI OS live boot marker
+After=systemd-journald.service aios-persist.service
+Before=aios-chat.service getty.target
+ConditionPathExists=/etc/aios-live
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/aios-live-banner
+StandardOutput=journal+console
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Auto-launched on tty1 by aios-chat.service. Starts the continuous local agent.
+export AIOS_STATE_DIR="${AIOS_STATE_DIR:-/var/lib/aios}"
+export AIOS_MODELS_DIR="${AIOS_MODELS_DIR:-/usr/lib/aios/models}"
+export AIOS_LLAMA_SERVER="${AIOS_LLAMA_SERVER:-/usr/lib/aios/bin/llama-server}"
+mkdir -p "$AIOS_STATE_DIR" 2>/dev/null || true
+# Print the marker first so serial/console logs show readiness even if curses
+# takes over the terminal immediately.
+/usr/local/bin/aios-live-banner || true
+exec /usr/local/bin/aios chat --ui "${AIOS_LIVE_UI:-auto}" --mode disk

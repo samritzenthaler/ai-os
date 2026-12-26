@@ -1,0 +1,3 @@
+#!/bin/sh
+# Printed by the emergency shell profile.
+echo "AI OS emergency shell (tty2 / serial). Start the agent with: aios chat"

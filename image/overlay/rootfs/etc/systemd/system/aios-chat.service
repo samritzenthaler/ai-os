@@ -1,0 +1,27 @@
+[Unit]
+Description=AI OS autonomous agent chat (tty1)
+After=systemd-user-sessions.service aios-persist.service aios-banner.service network.target
+Wants=aios-persist.service aios-banner.service
+Conflicts=getty@tty1.service
+ConditionPathExists=/etc/aios-live
+
+[Service]
+Type=simple
+User=root
+Environment=TERM=linux
+Environment=AIOS_STATE_DIR=/var/lib/aios
+Environment=AIOS_MODELS_DIR=/usr/lib/aios/models
+Environment=AIOS_LLAMA_SERVER=/usr/lib/aios/bin/llama-server
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardInput=tty
+StandardOutput=tty
+StandardError=journal+console
+ExecStart=/usr/local/bin/aios-live-chat
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

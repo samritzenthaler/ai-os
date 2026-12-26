@@ -1,0 +1,8 @@
+#!/bin/sh
+# AI OS launcher for the live installation environment.
+export PYTHONPATH="/usr/lib/aios${PYTHONPATH:+:$PYTHONPATH}"
+export AIOS_STATE_DIR="${AIOS_STATE_DIR:-/var/lib/aios}"
+export AIOS_MODELS_DIR="${AIOS_MODELS_DIR:-/usr/lib/aios/models}"
+export AIOS_LLAMA_SERVER="${AIOS_LLAMA_SERVER:-/usr/lib/aios/bin/llama-server}"
+mkdir -p "$AIOS_STATE_DIR" 2>/dev/null || true
+exec python3 -m aios "$@"
